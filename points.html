@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SiteTopo · Points</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1 id="siteName">SiteTopo</h1>
+  <nav><a href="index.html">3D Map</a><a href="satellite.html">Satellite</a><a href="points.html" aria-current="page">Points</a><a href="location.html">Location</a></nav>
+</header>
+<main class="page">
+  <p id="noSite" hidden>No site yet. <a href="location.html">Create one</a>.</p>
+  <div id="body">
+    <div class="row">
+      <button id="add" class="primary">+ Add point</button>
+      <button id="export">Export CSV</button>
+      <label class="button">Import CSV<input id="import" type="file" accept=".csv,text/csv" hidden></label>
+    </div>
+    <p id="msg" class="muted" role="status"></p>
+    <ul id="list" class="cards"></ul>
+  </div>
+</main>
+<dialog id="sheet">
+  <form method="dialog">
+    <h2 id="sheetTitle">Point</h2>
+    <label>Name<input id="pName" required maxlength="60"></label>
+    <label>Latitude<input id="pLat" type="number" step="any" min="-90" max="90" required></label>
+    <label>Longitude<input id="pLon" type="number" step="any" min="-180" max="180" required></label>
+    <label>Elevation (m)<input id="pZ" type="number" step="any" required></label>
+    <div class="row">
+      <button type="button" id="pDelete" class="danger">Delete</button>
+      <button type="button" id="pCancel">Cancel</button>
+      <button id="pSave" class="primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+<script src="store.js"></script>
+<script src="points.js"></script>
+</body>
+</html>

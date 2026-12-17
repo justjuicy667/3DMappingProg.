@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SiteTopo · Satellite</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="map">
+<header>
+  <h1>SiteTopo</h1>
+  <nav><a href="index.html">3D Map</a><a href="satellite.html" aria-current="page">Satellite</a><a href="points.html">Points</a><a href="location.html">Location</a></nav>
+</header>
+<main id="stage">
+  <canvas id="sat" aria-label="Satellite map. Drag to scroll, pinch to zoom."></canvas>
+  <p id="credit"></p>
+</main>
+<footer>
+  <p id="msg" class="muted small" role="status">Drag to scroll. The dashed square is what flips to 3D.</p>
+  <div class="row">
+    <button id="imagery">Imagery</button>
+    <button id="locate">Locate me</button>
+    <button id="flip" class="primary">Flip to 3D</button>
+  </div>
+</footer>
+<dialog id="sheet">
+  <form method="dialog">
+    <h2>Imagery</h2>
+    <label>Source
+      <select id="source"><option value="free">Free (10 m, blurry up close)</option><option value="esri">Sharp (Esri, needs your key)</option></select>
+    </label>
+    <label>ArcGIS API key<input id="key" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <p class="muted small">Get a key from an ArcGIS Location Platform account. It stays in this browser.</p>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" value="save">Save</button></div>
+  </form>
+</dialog>
+<script src="store.js"></script>
+<script src="geo.js"></script>
+<script src="tiles.js"></script>
+<script src="satellite.js"></script>
+</body>
+</html>

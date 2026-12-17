@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SiteTopo · 3D Map</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="map">
+<header>
+  <h1 id="siteName">SiteTopo</h1>
+  <nav><a href="index.html" aria-current="page">3D Map</a><a href="satellite.html">Satellite</a><a href="points.html">Points</a><a href="location.html">Location</a></nav>
+</header>
+<main id="stage">
+  <canvas id="gl"></canvas>
+  <canvas id="overlay" aria-label="3D terrain. Drag to spin, pinch to zoom, tap to add or edit a point."></canvas>
+  <div id="empty" hidden><p>No surface yet.</p><a class="button primary" href="location.html">Load my location</a></div>
+  <div id="tools">
+    <button id="photo" aria-pressed="false">Photo</button>
+    <button id="flat">2D map</button>
+  </div>
+  <p id="credit"></p>
+  <p id="info"></p>
+</main>
+<footer>
+  <label class="slider">Height ×<span id="exagOut">2</span><input id="exag" type="range" min="1" max="15" step="0.5" value="2"></label>
+  <div class="row">
+    <button id="top">Top</button>
+    <button id="reset">3D</button>
+    <button id="locate">Locate me</button>
+    <button id="addHere" class="primary">+ Point</button>
+  </div>
+</footer>
+<dialog id="sheet">
+  <form method="dialog">
+    <h2 id="sheetTitle">Point</h2>
+    <label>Name<input id="pName" required maxlength="60"></label>
+    <label>Elevation (m)<input id="pZ" type="number" step="any" inputmode="decimal" required></label>
+    <p id="pPos" class="muted"></p>
+    <div class="row">
+      <button type="button" id="pDelete" class="danger">Delete</button>
+      <button type="button" id="pCancel">Cancel</button>
+      <button id="pSave" class="primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+<script src="store.js"></script>
+<script src="geo.js"></script>
+<script src="surface.js"></script>
+<script src="tiles.js"></script>
+<script src="view3d.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
